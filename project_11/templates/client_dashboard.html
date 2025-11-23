@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Панель Клиента — BeautyHUB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+{% include '_header.html' %}
+<main class="wrap_1">
+    <div class="dashboard-container">
+        <div class="card_1 dashboard-card">
+
+            <div class="dashboard-header">
+                <h2>Панель Клиента</h2>
+                <p>Добро пожаловать, {{ user.first_name }}! Здесь вы можете управлять своими записями.</p>
+            </div>
+
+            <a href="#" class="button_1 cta-button">
+                <i class="fas fa-search"></i> Найти мастера и записаться
+            </a>
+
+            <!-- Секция с записями -->
+            <div class="appointments-section">
+                <h3><i class="fas fa-calendar-check"></i> Ваши записи</h3>
+
+                <!-- Список предстоящих записей -->
+                <div class="appointment-list">
+                    <div class="appointment-item upcoming">
+                        <div class="appointment-details">
+                            <span class="appointment-master">Анна Петрова</span>
+                            <span class="appointment-service">Маникюр с покрытием</span>
+                            <span class="appointment-time">20 ноября 2025, 14:00</span>
+                        </div>
+                        <div class="appointment-actions">
+                            <a href="#" class="action-link">Перенести</a>
+                            <a href="#" class="action-link cancel">Отменить</a>
+                        </div>
+                    </div>
+                     <div class="appointment-item upcoming">
+                        <div class="appointment-details">
+                            <span class="appointment-master">Елена Волкова</span>
+                            <span class="appointment-service">Стрижка и укладка</span>
+                            <span class="appointment-time">28 ноября 2025, 11:30</span>
+                        </div>
+                        <div class="appointment-actions">
+                             <a href="#" class="action-link">Перенести</a>
+                            <a href="#" class="action-link cancel">Отменить</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Список прошедших записей -->
+                 <div class="appointment-list">
+                    <div class="appointment-item past">
+                        <div class="appointment-details">
+                            <span class="appointment-master">Ирина Смирнова</span>
+                            <span class="appointment-service">Коррекция бровей</span>
+                            <span class="appointment-time">15 октября 2025, 18:00</span>
+                        </div>
+                        <div class="appointment-actions">
+                            <a href="#" class="action-link rebook">Записаться снова</a>
+                        </div>
+                    </div>
+                     <div class="appointment-item past">
+                        <div class="appointment-details">
+                            <span class="appointment-master">Анна Петрова</span>
+                            <span class="appointment-service">Маникюр с покрытием</span>
+                            <span class="appointment-time">22 сентября 2025, 16:00</span>
+                        </div>
+                         <div class="appointment-actions">
+                            <a href="#" class="action-link rebook">Записаться снова</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+{% include '_footer.html' %}
+</body>
+</html>

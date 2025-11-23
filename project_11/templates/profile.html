@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой профиль | BeautyHUB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+{% include '_header.html' %}
+
+<main class="wrap_1">
+    <div class="profile-container">
+        <div class="card_1 profile-card">
+
+            <div class="section-title">
+                <h2>Личный кабинет</h2>
+                <p>Ваши персональные данные и панели управления.</p>
+            </div>
+
+            <!-- Персональная информация остается без изменений -->
+            <div class="profile-info">
+                <div class="info-item">
+                    <span class="info-label">Имя:</span>
+                    <span class="info-value">{{ user.first_name }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Фамилия:</span>
+                    <span class="info-value">{{ user.last_name or 'Не указана' }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">{{ user.email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Телефон:</span>
+                    <span class="info-value">{{ user.phone or 'Не указан' }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Мои роли:</span>
+                    <span class="info-value">
+                        {% set translated_roles = [] %}
+                        {% if 'client' in user.role_names %}{% set _ = translated_roles.append('Клиент') %}{% endif %}
+                        {% if 'master' in user.role_names %}{% set _ = translated_roles.append('Мастер') %}{% endif %}
+                        {% if 'landlord' in user.role_names %}{% set _ = translated_roles.append('Арендодатель') %}{% endif %}
+                        {{ translated_roles|join(', ') }}
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- === НАЧАЛО БЛОКА С КОМПАКТНЫМИ КНОПКАМИ-ССЫЛКАМИ === -->
+            <div class="profile-dash-buttons">
+
+                {% if 'master' in user.role_names %}
+                <a href="{{ url_for('master_dashboard') }}" class="button_1 dash-button">
+                    <i class="fas fa-magic"></i> Панель Мастера
+                </a>
+                {% endif %}
+
+                {% if 'landlord' in user.role_names %}
+                <a href="{{ url_for('landlord_dashboard') }}" class="button_1 dash-button">
+                    <i class="fas fa-building"></i> Панель Арендодателя
+                </a>
+                {% endif %}
+
+                {% if 'client' in user.role_names %}
+                <a href="{{ url_for('client_dashboard') }}" class="button_1 dash-button">
+                    <i class="fas fa-user"></i> Панель Клиента
+                </a>
+                {% endif %}
+
+            </div>
+            <!-- === КОНЕЦ БЛОКА === -->
+
+            <div class="profile-actions">
+                <a href="{{ url_for('edit_profile') }}" class="button_1 dash-button">Редактировать данные</a>
+                <a href="{{ url_for('logout') }}" class="button_1 dash-button">Выйти из аккаунта</a>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+{% include '_footer.html' %}
+
+</body>
+</html>

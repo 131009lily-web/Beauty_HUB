@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <title>BeautyHUB | Галерея работ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="script.js"></script>
+</head>
+<body>
+{% include '_header.html' %}
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Галерея работ</h1>
+        <p>Вдохновитесь результатами работы наших специалистов</p>
+    </div>
+</section>
+<section class="gallery">
+    <div class="container">
+        <div class="section-title">
+            <h2>Наши работы</h2>
+            <p>Примеры косметических услуг, выполненных нашими мастерами</p>
+        </div>
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">Все работы</button>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-category="makeup">
+                <img src="../photo/Снимок%20экрана%202025-10-05%20144308.png" alt="Лифтинг макияж">
+                <div class="gallery-overlay">
+                    <h3>Лифтинг макияж</h3>
+                    <p>Мастер: Анна Б.</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="nails">
+                <img src="../photo/Снимок%20экрана%202025-10-05%20141652.png" alt="Дизайн ногтей">
+                <div class="gallery-overlay">
+                    <h3>Маникюр</h3>
+                    <p>Мастер: Елена П.</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="skincare">
+                <img src="../photo/Снимок%20экрана%202025-10-05%20141645.png" alt="Уход за кожей">
+                <div class="gallery-overlay">
+                    <h3>Уход за кожей</h3>
+                    <p>Мастер: Мария С.</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="hair">
+                <img src="../photo/Снимок%20экрана%202025-10-05%20141314.png" alt="Стрижка и укладка">
+                <div class="gallery-overlay">
+                    <h3>Стрижка и укладка</h3>
+                    <p>Мастер: Ольга В.</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="skincare">
+                <img src="../photo/Снимок%20экрана%202025-10-05%20141557.png" alt="Косметологическая процедура">
+                <div class="gallery-overlay">
+                    <h3>Косметологическая процедура</h3>
+                    <p>Мастер: Анна К.</p>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="makeup">
+                <img src="../photo/photo_2025-10-05_14-02-41%20(2).jpg" alt="Трендовый макияж">
+                <div class="gallery-overlay">
+                    <h3>Трендовый макияж</h3>
+                    <p>Мастер: Анна Б.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% include '_footer.html' %}
+</body>
+</html>

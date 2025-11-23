@@ -1,0 +1,56 @@
+<header>
+    <div class="container header-container">
+        <a href="{{ url_for('index') }}" class="logo">
+            <i class="fas fa-spa"></i> BeautyHUB
+        </a>
+
+        <!-- === НАЧАЛО УМНОГО БЛОКА НАВИГАЦИИ === -->
+        <div class="selector">
+
+            <!-- Если пользователь залогинен... -->
+            {% if current_user %}
+
+                <!-- ...показываем кнопку "Клиентам", только если у него есть роль 'client' -->
+                {% if 'client' in current_user.role_names %}
+                    <a href="{{ url_for('clients') }}" class="user">Клиентам</a>
+                {% endif %}
+
+                <!-- ...показываем кнопку "Мастерам", только если у него есть роль 'master' -->
+                {% if 'master' in current_user.role_names %}
+                    <a href="{{ url_for('masters') }}" class="user">Мастерам</a>
+                {% endif %}
+
+                <!-- ...показываем кнопку "Арендодателям", только если у него есть роль 'landlord' -->
+                {% if 'landlord' in current_user.role_names %}
+                    <a href="{{ url_for('landlords') }}" class="user">Арендодателям</a>
+                {% endif %}
+
+            <!-- Если пользователь - гость, можно показать пустой блок или общие ссылки -->
+            {% else %}
+                <!-- Для гостей можно оставить стандартный набор, ведущий на инфо-страницы -->
+                <!-- Если вы хотите, чтобы для гостей этот блок был пустым, просто удалите эти 3 строки -->
+                <a href="{{ url_for('clients') }}" class="user">Клиентам</a>
+                <a href="{{ url_for('masters') }}" class="user">Мастерам</a>
+                <a href="{{ url_for('landlords') }}" class="user">Арендодателям</a>
+            {% endif %}
+
+        </div>
+        <!-- === КОНЕЦ УМНОГО БЛОКА НАВИГАЦИИ === -->
+
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}" class="nav-link">Главная</a></li>
+                <li><a href="{{ url_for('gallery') }}" class="nav-link">Галерея</a></li>
+                <li><a href="{{ url_for('contacts') }}" class="nav-link">Контакты</a></li>
+
+                {% if current_user %}
+                    <li><a href="{{ url_for('profile') }}" class="nav-link">Мой профиль</a></li>
+                    <li><a href="{{ url_for('logout') }}" class="nav-link login-btn">Выйти</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}" class="nav-link login-btn">Войти</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        <a href="{{ url_for('contacts') }}" class="button_con">Связаться</a>
+    </div>
+</header>

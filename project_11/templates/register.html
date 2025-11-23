@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Регистрация — BeautyHUB</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+{% include '_header.html' %}
+<main class="wrap_1">
+    <div class="container_1">
+        <section class="branding_1">
+        <div class="logo_1">
+          <div class="mark_1">B</div>
+          <div>
+            <h1>BeautyHUB</h1>
+            <p class="lead_1">Коворкинг для бьюти‑процедур</p>
+          </div>
+        </div>
+      </section>
+        <aside class="card_1">
+        <h2>Создать аккаунт</h2>
+        <form action="/register" method="post" class="form_1">
+          <div class="row_1">
+            <div class="field_1">
+              <label for="first">Имя</label>
+              <input id="first" name="first" type="text" required placeholder="Анна" />
+            </div>
+            <div class="field_1">
+              <label for="last">Фамилия</label>
+              <input id="last" name="last" type="text" placeholder="Иванова" />
+            </div>
+          </div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="anna@example.com" />
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" />
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" minlength="8" required placeholder="минимум 8 символов" />
+
+          <div class="form-group">
+              <label>Тип пользователя</label>
+              <div class="user-type-container">
+                  <div class="user-type-option">
+                      <input type="checkbox" id="client" name="userType" value="client">
+                      <label for="client" class="user-type-label">Клиент</label>
+                  </div>
+                  <div class="user-type-option">
+                      <input type="checkbox" id="master" name="userType" value="master">
+                      <label for="master" class="user-type-label">Мастер</label>
+                  </div>
+                  <div class="user-type-option">
+                      <input type="checkbox" id="landlord" name="userType" value="landlord">
+                      <label for="landlord" class="user-type-label">Арендодатель</label>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Дополнительные поля для Мастера -->
+          <div id="master-fields" class="hidden-fields">
+              <label for="specialization">Ваша специализация</label>
+              <input id="specialization" name="specialization" type="text" placeholder="Например, мастер маникюра" />
+              <label for="experience">Опыт работы</label>
+              <input id="experience" name="experience" type="text" placeholder="Например, 5 лет" />
+          </div>
+
+          <!-- Дополнительные поля для Арендодателя -->
+          <div id="landlord-fields" class="hidden-fields">
+              <label for="address">Адрес помещения</label>
+              <input id="address" name="address" type="text" placeholder="Город, улица, дом" />
+              <label for="description">Описание помещения</label>
+              <textarea id="description" name="description" rows="3" placeholder="Расскажите о вашем пространстве"></textarea>
+          </div>
+
+          <div class="tos_1">
+            <input id="agree" type="checkbox" required />
+            <label for="agree">Я принимаю условия использования</label>
+          </div>
+          <button type="submit" class="button_1">Зарегистрироваться</button>
+          <div class="alt_1">Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></div>
+        </form>
+      </aside>
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

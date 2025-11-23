@@ -1,0 +1,44 @@
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Регистрация успешна | BeautyHUB</title>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    </head>
+    <body>
+
+    {% include '_header.html' %}
+
+    <main class="wrap_1">
+        <div class="success-container">
+            <div class="card_1 success-card">
+
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+
+                <h2>Регистрация прошла успешно!</h2>
+
+                <p class="welcome-text">
+                    Добро пожаловать в BeautyHUB, <strong>{{ user.first_name }}</strong>!
+                </p>
+
+                <p>Вы были автоматически авторизованы. Теперь вам доступны все возможности нашего сервиса.</p>
+
+                <a href="{{ url_for('profile') }}" class="button_1">Перейти в мой профиль</a>
+
+                <div class="alt_1">
+                    <a href="{{ url_for('index') }}">Вернуться на главную</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    {% include '_footer.html' %}
+
+    </body>
+    </html>

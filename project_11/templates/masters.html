@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <title>BeautyHUB | Для мастеров</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="script.js"></script>
+</head>
+<body>
+{% include '_header.html' %}
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Для мастеров</h1>
+        <p>Начните работать в комфортном пространстве с профессиональным оборудованием и потоком клиентов</p>
+        <a href="{{ url_for('contacts') }}" class="button_con">Присоединиться к команде</a>
+    </div>
+</section>
+<section class="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>Преимущества работы в BeautyHUB</h2>
+            <p>Все, что нужно для успешной работы бьюти-специалиста</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Профессиональное оборудование</h3>
+                <p>Современная техника премиум-класса для всех видов косметических услуг</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Поток клиентов</h3>
+                <p>Мы активно продвигаем наших специалистов и привлекаем новых клиентов</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Гибкий график</h3>
+                <p>Работайте в удобное для вас время без привязки к строгому графику</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Доступные тарифы</h3>
+                <p>Гибкая система оплаты для специалистов с разной загруженностью</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Юридическая поддержка</h3>
+                <p>Помощь в оформлении документов и юридическое сопровождение</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Развитие бизнеса</h3>
+                <p>Консультации по продвижению ваших услуг и увеличению дохода</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="pricing">
+    <div class="container">
+        <div class="section-title">
+            <h2>Наши тарифы</h2>
+            <p>Выберите подходящий вариант для вашего бизнеса</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Стартовый</h3>
+                <div class="price">400<span>₽/час</span></div>
+                    <ul class="pricing-features">
+                        <li>✓ До 4 часов в день</li>
+                        <li>✓ Базовое оборудование</li>
+                        <li>✓ Доступ к зоне ожидания</li>
+                        <li>✗ Хранение материалов</li>
+                        <li>✗ Реклама в соцсетях</li>
+                    </ul>
+                <a href="{{ url_for('contacts') }}" class="cta-button">Выбрать тариф</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Профессионал</h3>
+                <div class="price">800<span>₽/час</span></div>
+                <ul class="pricing-features">
+                    <li>✓ До 8 часов в день</li>
+                    <li>✓ Профессиональное оборудование</li>
+                    <li>✓ Доступ к зоне ожидания</li>
+                    <li>✓ Хранение материалов</li>
+                    <li>✓ Реклама в соцсетях</li>
+                </ul>
+                <a href="{{ url_for('contacts') }}" class="cta-button">Выбрать тариф</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Премиум</h3>
+                <div class="price">1 200<span>₽/час</span></div>
+                <ul class="pricing-features">
+                    <li>✓ Неограниченное время</li>
+                    <li>✓ Премиум оборудование</li>
+                    <li>✓ Приоритетная запись клиентов</li>
+                    <li>✓ Персональная зона хранения</li>
+                    <li>✓ Продвижение в соцсетях</li>
+                </ul>
+                <a href="{{ url_for('contacts') }}" class="cta-button">Выбрать тариф</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% include '_footer.html' %}
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <title>BeautyHUB | Для клиентов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="script.js"></script>
+</head>
+<body>
+{% include '_header.html' %}
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Для клиентов</h1>
+        <p>Найдите лучшего специалиста и получите качественные косметические услуги в комфортной атмосфере</p>
+        <a href="{{ url_for('contacts') }}" class="button_con">Найти специалиста</a>
+    </div>
+</section>
+<section class="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>Наши услуги</h2>
+            <p>Широкий спектр косметических услуг от проверенных специалистов</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💆‍♀️</div>
+                <h3>Косметология</h3>
+                <p>Профессиональный уход за кожей лица и тела, чистки, пилинги, уходовые процедуры</p>
+                <a href="{{ url_for('contacts') }}" class="service-link">Записаться →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💄</div>
+                <h3>Макияж</h3>
+                <p>Дневной, вечерний, свадебный макияж, обучение и консультации</p>
+                <a href="{{ url_for('contacts') }}" class="service-link">Записаться →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💅</div>
+                <h3>Маникюр и педикюр</h3>
+                <p>Классический, аппаратный, европейский маникюр, дизайн ногтей</p>
+                <a href="{{ url_for('contacts') }}" class="service-link">Записаться →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✂️</div>
+                <h3>Парикмахерские услуги</h3>
+                <p>Стрижки, укладки, окрашивание, лечение волос</p>
+                <a href="{{ url_for('contacts') }}" class="service-link">Записаться →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👁️</div>
+                <h3>Брови и ресницы</h3>
+                <p>Коррекция, окрашивание, ламинирование бровей, наращивание ресниц</p>
+                <a href="{{ url_for('contacts') }}" class="service-link">Записаться →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💆‍♂️</div>
+                <h3>Массаж</h3>
+                <p>Расслабляющий, лечебный, антицеллюлитный массаж</p>
+                <a href="{{ url_for('contacts') }}" class="service-link">Записаться →</a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-title">
+            <h2>Как это работает</h2>
+            <p>Всего 4 простых шага до получения услуги</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Выберите услугу</h3>
+                <p>Ознакомьтесь с нашими услугами и выберите подходящую</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Запишитесь онлайн</h3>
+                <p>Заполните форму записи или позвоните нам</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Приходите в коворкинг</h3>
+                <p>Наслаждайтесь комфортной атмосферой во время процедуры</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Получите результат</h3>
+                <p>Наслаждайтесь профессионально выполненной услугой</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% include '_footer.html' %}
+</body>
+</html>

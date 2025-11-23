@@ -1,0 +1,1785 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fff;
+    color: #5a4a4a;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   Компонент: Шапка (Header)
+   ========================================================================== */
+
+/* --- Основные стили --- */
+
+header {
+    background-color: #f8d7e6;
+    padding: 12px 0;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+    backdrop-filter: blur(10px);
+    background: rgba(248, 215, 230, 0.95);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- Логотип --- */
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #d67ba8;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo i {
+    margin-right: 8px;
+    font-size: 20px;
+}
+
+/* --- Переключатель ролей --- */
+
+.selector {
+    display: flex;
+    background-color: #fceef5;
+    border-radius: 20px;
+    padding: 4px;
+    margin: 0 15px;
+    flex-shrink: 0;
+}
+
+.user {
+    padding: 8px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: transparent;
+    color: #5a4a4a;
+    display: inline-block;
+    border: none;
+    font-size: 14px;
+}
+
+.user.active,
+.user:hover {
+    background-color: #e893cf;
+    color: white;
+}
+
+/* --- Основная навигация --- */
+
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 15px;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #5a4a4a;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: #d67ba8;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Кнопки в шапке --- */
+
+.login-btn {
+  background: #fceef5;
+  padding: 8px 20px;
+  border-radius: 20px;
+  color: #d67ba8;
+  font-weight: 600;
+}
+
+.login-btn:hover {
+    background: #e893cf;
+    color: white;
+}
+
+.button_con {
+    background-color: #e893cf;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.button_con:hover {
+    background-color: #d67ba8;
+    transform: translateY(-3px);
+}
+
+
+/* --- Адаптивные стили для Шапки --- */
+
+@media (max-width: 1024px) {
+    .header-container {
+        gap: 15px;
+    }
+    nav ul {
+        gap: 10px;
+    }
+    nav ul li a {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+    .user {
+        padding: 5px 12px;
+        font-size: 12px;
+    }
+    .button_con {
+        padding: 6px 16px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 0;
+    }
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        flex-direction: column; /* Добавлено из другого медиа-запроса для полноты */
+        text-align: center;
+    }
+    .logo {
+        font-size: 20px;
+        order: 1;
+    }
+    .logo i {
+        font-size: 18px;
+        margin-right: 6px;
+    }
+    nav {
+        order: 3;
+        width: 100%;
+        margin-top: 10px; /* Было 20px, но 10px выглядит логичнее */
+    }
+    nav ul {
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    nav ul li {
+        margin: 5px 15px;
+    }
+    nav ul li a {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+    .user {
+        padding: 4px 10px;
+        font-size: 11px;
+    }
+    .button_con {
+        order: 4;
+        padding: 5px 14px;
+        font-size: 12px;
+    }
+    .login-btn {
+        padding: 4px 12px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        gap: 8px;
+    }
+    .logo {
+        font-size: 18px;
+    }
+    nav ul {
+        gap: 5px;
+    }
+    nav ul li a {
+        padding: 4px 6px;
+        font-size: 11px;
+    }
+    .user {
+        padding: 3px 8px;
+        font-size: 10px;
+    }
+    .button_con {
+        padding: 4px 12px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================================================
+   Компонент: Hero-секция (главный экран)
+   ========================================================================== */
+
+/* --- Основной контейнер --- */
+.hero {
+    padding-top: 100px;
+    background: url('https://i.pinimg.com/736x/66/4a/39/664a39c108fd1ca8c6b7f10a042f293a.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 50px;
+}
+
+/* --- Содержимое (текст) --- */
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #5a4a4a;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #5a4a4a;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.cta-button {
+    background-color: #e893cf;
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.cta-button:hover {
+    background-color: #d67ba8;
+    transform: translateY(-2px);
+}
+
+.cta-button.secondary {
+  background: transparent;
+  border: 2px solid #e893cf;
+  color: #e893cf;
+}
+
+.cta-button.secondary:hover {
+  background: #e893cf;
+  color: white;
+}
+
+/* --- Адаптивные стили для Hero --- */
+
+@media (max-width: 768px) {
+    .hero {
+        padding-top: 150px;
+        height: auto;
+        min-height: 80vh;
+    }
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+}
+
+/* ==========================================================================
+   Компонент: Секция "Почему выбирают нас" (Features)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.features {
+    padding: 80px 0;
+    background-color: #fceef5;
+}
+
+/* --- Общий заголовок для секций (используется и в других местах) --- */
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    color: #d67ba8;
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    color: #5a4a4a;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- Сетка для карточек --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* --- Стили для отдельной карточки --- */
+.feature-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background-color: #f8d7e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #d67ba8;
+    font-size: 30px;
+}
+
+.feature-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #d67ba8;
+}
+
+/* ПРИМЕЧАНИЕ: Стили для .service-link также относятся к этой карточке */
+.service-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #e893cf;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.service-link:hover {
+    color: #d67ba8;
+    transform: translateX(5px);
+}
+
+/* --- Адаптивные стили для этой секции --- */
+
+@media (max-width: 480px) {
+    /* ПРИМЕЧАНИЕ: В вашем файле этот стиль применялся к нескольким сеткам,
+       мы переносим его сюда, так как он влияет на .features-grid */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+
+/* ==========================================================================
+   Компонент: Секция "Быстрый доступ" (Quick Links)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.quick-links {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+
+/* --- Сетка для карточек-ссылок --- */
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* --- Стили для отдельной карточки-ссылки --- */
+.quick-link-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-decoration: none;
+    color: #5a4a4a;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-link-card:hover {
+    transform: translateY(-10px);
+    background: #f8d7e6;
+}
+
+/* --- Элементы внутри карточки --- */
+.quick-link-icon {
+    width: 70px;
+    height: 70px;
+    background: #fceef5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #d67ba8;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+.quick-link-card:hover .quick-link-icon {
+    background: #e893cf;
+    color: white;
+}
+
+.quick-link-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #d67ba8;
+}
+
+.link-arrow {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #e893cf;
+    transition: all 0.3s ease;
+}
+
+.quick-link-card:hover .link-arrow {
+    transform: translateX(10px);
+    color: #d67ba8;
+}
+
+/* --- Адаптивные стили для этой секции --- */
+@media (max-width: 480px) {
+    .links-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Компонент: Секция "Как это работает" (How It Works)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.how-it-works {
+    padding: 80px 0;
+    background-color: #fceef5;
+}
+
+/* --- Сетка для карточек-шагов --- */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* --- Стили для отдельной карточки-шага --- */
+.step-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+    position: relative;
+}
+
+/* --- Элементы внутри карточки --- */
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: #e893cf;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.step-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #d67ba8;
+}
+
+/* --- Адаптивные стили для этой секции --- */
+@media (max-width: 480px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Компонент: Секция "Тарифы" (Pricing)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.pricing {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+/* --- Сетка для карточек с тарифами --- */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* --- Стили для отдельной карточки --- */
+.pricing-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+}
+
+/* --- Модификатор для "Популярного" тарифа --- */
+.pricing-card.featured {
+    transform: scale(1.05);
+    border: 2px solid #e893cf;
+}
+
+.pricing-card.featured:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+.pricing-card.featured::before {
+    content: 'Популярный';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #e893cf;
+    color: white;
+    padding: 5px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* --- Элементы внутри карточки --- */
+.price {
+    font-size: 48px;
+    font-weight: 700;
+    color: #d67ba8;
+    margin: 20px 0;
+}
+
+.price span {
+    font-size: 16px;
+    color: #5a4a4a;
+}
+
+.pricing-features {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.pricing-features li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pricing-features i {
+    color: #e893cf;
+    margin-right: 10px;
+    width: 20px;
+}
+
+.pricing-features .fa-check {
+    color: #e893cf;
+}
+
+
+/* --- Адаптивные стили для этой секции --- */
+@media (max-width: 768px) {
+    .pricing-card.featured {
+        transform: scale(1); /* Убираем увеличение на мобильных */
+    }
+}
+
+@media (max-width: 480px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Компонент: Секция "Галерея" (Gallery)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.gallery {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+
+/* --- Кнопки-фильтры --- */
+.gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid #f8d7e6;
+    background: white;
+    color: #5a4a4a;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #e893cf;
+    color: white;
+    border-color: #e893cf;
+}
+
+/* --- Сетка для изображений --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* --- Отдельный элемент галереи --- */
+.gallery-item {
+    height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+    position: relative;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+/* --- Слой с текстом при наведении --- */
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(214, 123, 168, 0.9));
+    padding: 20px;
+    color: white;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+/* --- Адаптивные стили для этой секции --- */
+@media (max-width: 768px) {
+    .gallery-filters {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filter-btn {
+        width: 200px;
+    }
+}
+
+/* ==========================================================================
+   Компонент: Секция "Контактная информация" (Contact Info)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.contact-info-section {
+    padding: 80px 0;
+    background-color: #fceef5;
+}
+
+/* --- Сетка для карточек --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* --- Стили для отдельной карточки --- */
+.contact-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+transform: translateY(-5px);
+}
+
+/* --- Элементы внутри карточки --- */
+.contact-icon {
+    width: 70px;
+    height: 70px;
+    background: #f8d7e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #d67ba8;
+    font-size: 24px;
+}
+
+.contact-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #d67ba8;
+}
+
+.contact-card p {
+    margin-bottom: 8px;
+    color: #5a4a4a;
+}
+
+.contact-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #e893cf;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+    color: #d67ba8;
+    transform: translateX(5px);
+}
+
+/* ==========================================================================
+   Компонент: Секция с картой (Map Section)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.map-section {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+/* --- Контейнер, который оборачивает iframe --- */
+.map-container {
+    height: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+}
+
+/* --- Стили для самого iframe карты --- */
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ==========================================================================
+   Компонент: Секция с формой обратной связи (Contact Form)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.contact-form-section {
+    padding: 80px 0;
+    background-color: #fceef5;
+}
+
+/* --- Контейнер, ограничивающий ширину формы --- */
+.contact-form-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* --- Оболочка самой формы --- */
+.contact-form {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+}
+
+/* --- Сетка для полей (например, Имя и Email в одну строку) --- */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #5a4a4a;
+}
+
+/* --- Стили для всех полей ввода --- */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #f2bed1;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #e893cf;
+    box-shadow: 0 0 0 3px rgba(232, 147, 207, 0.1);
+}
+
+/* --- Специфичные стили для текстового поля --- */
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* --- Адаптивные стили для этой секции --- */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr; /* Поля встают друг под другом */
+    }
+
+    .contact-form {
+        padding: 30px 20px;
+    }
+}
+
+/* ==========================================================================
+   Компонент: Секция "Часто задаваемые вопросы" (FAQ)
+   ========================================================================== */
+
+/* --- Основной контейнер секции --- */
+.faq-section {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+/* --- Сетка для элементов FAQ --- */
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* --- Стили для отдельного элемента FAQ --- */
+.faq-item {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(214, 123, 168, 0.1);
+}
+
+.faq-item h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #d67ba8;
+}
+
+/* ==========================================================================
+   Компонент: Подвал сайта (Footer)
+   ========================================================================== */
+
+/* --- Основной контейнер --- */
+footer {
+    background-color: #d67ba8;
+    color: #fff;
+    padding: 60px 0 30px;
+}
+
+/* --- Сетка для колонок с ссылками --- */
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* --- Стили для отдельной колонки --- */
+.footer-col h4 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 50px;
+    height: 2px;
+    background-color: #f8d7e6;
+}
+
+.footer-col ul {
+    list-style: none;
+    /* Убрал padding: 0; т.к. он уже есть в базовых стилях */
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.footer-col ul li i {
+    width: 20px;
+    margin-right: 10px;
+    color: #f8d7e6;
+}
+
+.footer-col a {
+    color: #f8d7e6;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+/* --- Блок с копирайтом --- */
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   Компонент: Страница "Успех" (Success Page)
+   ========================================================================== */
+
+/* --- Общие стили для обертки страницы --- */
+.wrap_1 {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f8d7e6, #fceef5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 80px; /* Компенсация за фиксированную шапку */
+}
+
+/* --- Стили для страницы успешной регистрации --- */
+
+/* Контейнер, чтобы карточка была по центру */
+.success-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 40px 20px;
+}
+
+/* Карточка с сообщением об успехе */
+.success-card {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    padding: 40px;
+    background-color: #fff;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background-color: #e893cf;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 36px;
+    box-shadow: 0 4px 15px rgba(232, 147, 207, 0.4);
+}
+
+.success-card h2 {
+    color: #d67ba8;
+    font-weight: 600;
+}
+
+.success-card p {
+    color: #5a4a4a;
+    line-height: 1.6;
+}
+
+.welcome-text {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+}
+
+/* --- ИСПРАВЛЕНИЕ ССЫЛКИ --- */
+/* Используем ОБА класса для максимальной специфичности */
+.card_1.success-card .alt_1 {
+    margin-top: 25px;
+}
+
+/* Селектор .card_1.success-card (без пробела) означает:
+   "элемент, у которого есть И класс card_1, И класс success-card" */
+.card_1.success-card .alt_1 a {
+    font-weight: 500;  /* Убираем жирность */
+    color: #d67ba8;    /* Делаем цвет мягче */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.card_1.success-card .alt_1 a:hover {
+    color: #5a4a4a;
+    text-decoration: underline;
+}
+
+/* --- Стили для кнопки на странице успеха --- */
+/* Добавляем отступ сверху и убираем подчеркивание у ссылки */
+.card_1.success-card .button_1 {
+    margin-top: 20px;
+    text-decoration: none;
+}
+
+/* --- Стили для двухколоночного макета (как на странице регистрации) --- */
+/* ПРИМЕЧАНИЕ: Эти стили могут переиспользоваться на страницах Login/Register */
+.container_1 {
+  max-width: 900px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 20px;
+  padding: 20px;
+}
+
+.branding_1 {
+  padding: 40px 20px;
+  background: linear-gradient(180deg, #fff, #f8d7e6);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(255, 110, 160, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo_1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo_1 .mark_1 {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #e893cf, #d67ba8);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(255, 111, 163, 0.4);
+}
+
+.logo_1 h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #5a4a4a;
+}
+
+.lead_1 {
+  font-size: 16px;
+  color: #555;
+  margin: 5px 0 0 0;
+}
+
+/* --- Стили для форм и кнопок (вариант _1) --- */
+.card_1 {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card_1 h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #d67ba8;
+  text-align: center;
+}
+
+.form_1 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row_1 {
+  display: flex;
+  gap: 12px;
+}
+
+.field_1 {
+  flex: 1;
+}
+
+.form_1 label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #444;
+  font-weight: 500;
+}
+
+.form_1 input {
+  padding: 12px;
+  border: 1px solid #f2bed1;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.form_1 input:focus {
+  outline: none;
+  border-color: #e893cf;
+  box-shadow: 0 0 0 3px rgba(232, 147, 207, 0.1);
+}
+
+.tos_1 {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  font-size: 14px; /* Исправлено с 2px, так как это почти наверняка была опечатка */
+  color: #555;
+  margin: 10px 0;
+  text-align: left;
+  line-height: 1;
+}
+
+.tos_1 input[type="checkbox"] {
+    margin: 0;
+    width: 18px; /* Заменено с inline-size/block-size для лучшей совместимости */
+    height: 18px;
+    transform: translateY(-0.1em); /* Упрощено */
+}
+
+.button_1 {
+  display: block;
+  padding: 14px;
+  background: linear-gradient(90deg, #e893cf, #d67ba8);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 111, 163, 0.4);
+  transition: all 0.3s ease;
+  font-size: 16px;
+  margin-top: 10px;
+  width: 100%; /* Добавлено, т.к. используется в .success-card .button_1 */
+}
+
+.button_1:hover {
+  background: linear-gradient(90deg, #d67ba8, #e893cf);
+  transform: translateY(-2px);
+}
+
+.alt_1 {
+  font-size: 14px;
+  color: #555;
+  margin-top: 25px; /* Увеличено с 20px, т.к. есть .success-card .alt_1 */
+  text-align: center;
+}
+
+.alt_1 a {
+  color: #e893cf;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.alt_1 a:hover {
+  color: #d67ba8;
+}
+
+/* --- Стили для выбора типа пользователя --- */
+.user-type-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.user-type-option {
+    position: relative;
+}
+
+.user-type-option input[type="checkbox"] {
+    display: none; /* Скрываем стандартный чекбокс */
+}
+
+.user-type-label {
+    display: block;
+    padding: 12px;
+    border: 1px solid #f2bed1;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #5a4a4a;
+}
+
+/* Стиль для выбранной кнопки */
+.user-type-option input[type="checkbox"]:checked + .user-type-label {
+    background-color: #e893cf;
+    color: white;
+    border-color: #d67ba8;
+    box-shadow: 0 4px 12px rgba(232, 147, 207, 0.4);
+}
+
+.user-type-label:hover {
+    border-color: #e893cf;
+}
+
+/* Стили для скрытых полей */
+.hidden-fields {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f2bed1;
+}
+
+.hidden-fields label {
+    margin-bottom: -10px; /* Уменьшаем отступ для компактности */
+}
+
+
+
+/* --- Адаптивные стили --- */
+@media (max-width: 768px) {
+  .container_1 {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .branding_1 {
+    padding: 30px 20px;
+  }
+  .row_1 {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* ==========================================================================
+   Компонент: Страница "Профиль" (Profile Page)
+   ========================================================================== */
+
+/* --- Основной контейнер страницы --- */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    padding-top: 100px;
+    min-height: 80vh;
+}
+
+/* --- Карточка профиля --- */
+.profile-card {
+    max-width: 700px;
+    width: 100%;
+    padding: 40px;
+}
+
+/* --- Блок с информацией о пользователе --- */
+.profile-info {
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #f2bed1;
+    font-size: 16px;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #5a4a4a;
+    margin-right: 20px;
+}
+
+.info-value {
+    color: #333;
+    word-break: break-all;
+    text-align: right;
+}
+
+/* --- Кнопки действий (например, "Редактировать", "Удалить") --- */
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* --- Блок с кнопками-ссылками на панели управления --- */
+.profile-dash-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    margin-bottom: 40px;
+    border-top: 1px solid #f2bed1;
+    padding-top: 30px;
+}
+
+.dash-button {
+    width: auto;
+    flex-grow: 1;
+    max-width: 250px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 25px;
+}
+
+
+/* --- Кастомные чекбоксы для выбора ролей --- */
+/*
+==============================================
+--- СТИЛИ СТРАНИЦЫ РЕДАКТИРОВАНИЯ ПРОФИЛЯ ---
+==============================================
+*/
+
+.edit-profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    padding: 40px 20px;
+    max-width: 600px; /* Ограничиваем ширину контейнера */
+}
+
+/* Стилизуем заголовок */
+.edit-profile-container .card_1 h2 {
+    text-align: center;
+    font-size: 2em;
+    line-height: 1.2;
+    color: #d67ba8;
+    margin-bottom: 30px;
+}
+
+/* Стили для поля "только для чтения" */
+.readonly-input {
+    background-color: #f8f9fa; /* Светло-серый фон */
+    cursor: not-allowed;
+    color: #6c757d;
+}
+
+/* --- Новый блок для выбора ролей --- */
+.role-editor {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+.role-editor label {
+    margin-bottom: 15px !important; /* Добавляем больше отступа под заголовком ролей */
+}
+
+.role-options-stack {
+    display: flex;
+    flex-direction: column; /* Выстраиваем кнопки вертикально */
+    gap: 12px; /* Отступ между кнопками */
+}
+
+.role-option input[type="checkbox"] {
+    display: none; /* Прячем стандартный чекбокс */
+}
+
+/* Стили для кастомной кнопки-чекбокса */
+.role-option label {
+    display: block; /* Занимает всю ширину */
+    padding: 14px;
+    border: 1px solid #f2bed1;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #5a4a4a;
+}
+
+/* Ховер для НЕвыбранной кнопки */
+.role-option input[type="checkbox"]:not(:checked) + label:hover {
+    border-color: #d67ba8;
+    background-color: #fdf0f7;
+}
+
+/* Стиль для ВЫБРАННОЙ кнопки */
+.role-option input[type="checkbox"]:checked + label {
+    background: linear-gradient(90deg, #e893cf, #d67ba8);
+    color: white;
+    border-color: transparent; /* Убираем рамку у активной кнопки */
+    box-shadow: 0 4px 12px rgba(255, 111, 163, 0.4);
+}
+
+/* Контейнер для кнопок "Сохранить/Отмена" */
+.edit-profile-container .profile-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #f2bed1;
+}
+
+/*
+==============================================
+--- СТИЛИ ПАНЕЛИ КЛИЕНТА ---
+==============================================
+*/
+
+.dashboard-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    padding: 40px 20px;
+    max-width: 800px; /* Сделаем панель чуть шире для контента */
+}
+
+.dashboard-card {
+    width: 100%;
+    padding: 30px 40px;
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #f2bed1;
+    padding-bottom: 25px;
+}
+.dashboard-header h2 {
+    color: #d67ba8;
+}
+.dashboard-header p {
+    color: #5a4a4a;
+    font-size: 1.1em;
+}
+
+/* Главная кнопка "Найти мастера" */
+.cta-button {
+    font-size: 18px !important;
+    border-radius: 12px !important;
+    margin-bottom: 30px;
+}
+
+/* --- Секция с записями --- */
+.appointments-section {
+    margin-top: 20px;
+}
+.appointments-section h3 {
+    color: #5a4a4a;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.appointment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.appointment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #f2bed1;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+.appointment-item.upcoming {
+    background-color: #fdf0f7; /* Легкий розовый фон для предстоящих */
+}
+
+.appointment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.appointment-master {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #d67ba8;
+}
+
+.appointment-service {
+    color: #5a4a4a;
+}
+
+.appointment-time {
+    color: #777;
+    font-size: 0.9em;
+}
+
+.appointment-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.action-link {
+    color: #d67ba8;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+.action-link.cancel:hover {
+    color: #e53e3e; /* Красный для отмены */
+}
+.action-link.rebook {
+    background-color: #e893cf;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+.action-link.rebook:hover {
+    background-color: #d67ba8;
+}
+
+/* Стиль для прошедших записей */
+.appointment-item.past {
+    opacity: 0.7; /* Делаем их полупрозрачными */
+}
+.appointment-item.past:hover {
+    opacity: 1; /* Возвращаем непрозрачность при наведении */
+}
+
+/*
+==============================================
+--- СТИЛИ ПАНЕЛИ МАСТЕРА ---
+==============================================
+*/
+
+/* --- Блок со статистикой --- */
+.dashboard-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 25px 0;
+    margin: 25px 0;
+    border-top: 1px solid #f2bed1;
+    border-bottom: 1px solid #f2bed1;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #d67ba8;
+}
+
+.stat-label {
+    color: #5a4a4a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+}
+
+/* --- Блок с кнопками-действиями --- */
+.dashboard-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background-color: #fdf0f7;
+    color: #d67ba8;
+    border: 1px solid #f2bed1;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.action-button:hover {
+    background-color: #e893cf;
+    color: #fff;
+    border-color: #d67ba8;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(232, 147, 207, 0.4);
+}
+
+/* Стили для записей можно переиспользовать с панели клиента */
+.no-appointments {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+/* Адаптация под мобильные устройства */
+@media (max-width: 600px) {
+    .dashboard-stats, .dashboard-actions {
+        flex-direction: column;
+    }
+}
+
+/*
+==============================================
+--- СТИЛИ ПАНЕЛИ АРЕНДОДАТЕЛЯ ---
+==============================================
+*/
+
+/* Специфичные стили для информации о бронировании */
+.booking-object {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #d67ba8;
+}
+
+.booking-master {
+    color: #5a4a4a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

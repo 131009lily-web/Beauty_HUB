@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <title>BeautyHUB | Для арендодателей</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="script.js"></script>
+</head>
+<body>
+{% include '_header.html' %}
+<section class="hero">
+    <div class="container hero-content">
+        <h1>Для арендодателей</h1>
+        <p>Превратите ваше свободное помещение в прибыльный бизнес с нашей помощью</p>
+        <a href="{{ url_for('contacts') }}" class="button_con">Получить консультацию</a>
+    </div>
+</section>
+<section class="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>Преимущества сотрудничества</h2>
+            <p>Почему владельцы помещений выбирают нас</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Стабильный доход</h3>
+                <p>Гарантированная ежемесячная арендная плата</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>Полное управление</h3>
+                <p>Мы берем на себя все заботы по обслуживанию помещения, коммунальным платежам и ремонту</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Юридическая защита</h3>
+                <p>Официальное оформление договоров, страхование и полное юридическое сопровождение</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏠</div>
+                <h3>Ремонт под ключ</h3>
+                <p>Мы полностью подготавливаем помещение под коворкинг за свой счет</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>Подбор локации</h3>
+                <p>Помогаем оценить потенциал помещения и разработать концепцию</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Долгосрочное партнерство</h3>
+                <p>Работаем по долгосрочным договорам с возможностью продления</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-title">
+            <h2>Как мы работаем</h2>
+            <p>Процесс превращения вашего помещения в успешный коворкинг</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Консультация</h3>
+                <p>Оцениваем потенциал вашего помещения и обсуждаем условия сотрудничества</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Договор</h3>
+                <p>Заключаем официальный договор аренды с гарантией стабильных выплат</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Ремонт</h3>
+                <p>Проводим полный ремонт и оснащение помещения за наш счет</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Запуск</h3>
+                <p>Запускаем коворкинг и начинаем регулярные арендные выплаты</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% include '_footer.html' %}
+</body>
+</html>

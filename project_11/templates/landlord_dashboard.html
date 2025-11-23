@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель Арендодателя | BeautyHUB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+{% include '_header.html' %}
+
+<main class="wrap_1">
+    <div class="dashboard-container">
+        <div class="card_1 dashboard-card">
+
+            <div class="dashboard-header">
+                <h2>Панель Арендодателя</h2>
+                <p>Добро пожаловать, {{ user.first_name }}! Управляйте вашими объектами и бронированиями.</p>
+            </div>
+
+            <!-- Блок с быстрой статистикой -->
+            <div class="dashboard-stats">
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label"><i class="fas fa-store"></i> Объектов в аренде</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">42</span>
+                    <span class="stat-label"><i class="fas fa-calendar-check"></i> Бронирований в мес.</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">56 000</span>
+                    <span class="stat-label"><i class="fas fa-ruble-sign"></i> Доход за месяц</span>
+                </div>
+            </div>
+
+            <!-- Блок с основными кнопками-действиями -->
+            <div class="dashboard-actions">
+                <a href="#" class="action-button">
+                    <i class="fas fa-edit"></i> Управлять объектами
+                </a>
+                <a href="#" class="action-button">
+                    <i class="fas fa-calendar-alt"></i> Календарь бронирований
+                </a>
+                <a href="#" class="action-button">
+                    <i class="fas fa-chart-line"></i> Финансовые отчеты
+                </a>
+            </div>
+
+            <!-- Секция с ближайшими записями -->
+            <div class="appointments-section">
+                <h3><i class="fas fa-clipboard-list"></i> Бронирования на сегодня</h3>
+                <div class="appointment-list">
+                    <!-- Пример бронирования -->
+                    <div class="appointment-item">
+                        <div class="appointment-details">
+                            <span class="booking-object">Кресло у окна №1</span>
+                            <span class="booking-master"><i class="fas fa-user"></i> Мастер: Ирина Смирнова</span>
+                            <span class="appointment-time">10:00 - 18:00 (Полный день)</span>
+                        </div>
+                    </div>
+                    <!-- Пример бронирования -->
+                    <div class="appointment-item">
+                        <div class="appointment-details">
+                            <span class="booking-object">Кабинет с кушеткой</span>
+                            <span class="booking-master"><i class="fas fa-user"></i> Мастер: Анна Петрова</span>
+                            <span class="appointment-time">12:00 - 15:00 (3 часа)</span>
+                        </div>
+                    </div>
+                     <!-- Сообщение, если бронирований нет -->
+                    <!--
+                    <div class="no-appointments">
+                        <p>На сегодня свободных мест больше нет. Все забронировано!</p>
+                    </div>
+                    -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+{% include '_footer.html' %}
+
+</body>
+</html>

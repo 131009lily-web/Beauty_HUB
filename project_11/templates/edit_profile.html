@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование профиля | BeautyHUB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+{% include '_header.html' %}
+
+<main class="wrap_1">
+    <!-- Используем общий контейнер, чтобы карточка была по центру -->
+    <div class="edit-profile-container">
+        <div class="card_1">
+
+            <h2>Редактирование профиля</h2>
+
+            <form method="post" class="form_1">
+                <label for="first_name">Имя</label>
+                <input id="first_name" name="first_name" type="text" required value="{{ user.first_name }}">
+
+                <label for="last_name">Фамилия</label>
+                <input id="last_name" name="last_name" type="text" value="{{ user.last_name or '' }}">
+
+                <label for="email">Email (изменить нельзя)</label>
+                <input id="email" name="email" type="email" value="{{ user.email }}" readonly class="readonly-input">
+
+                <label for="phone">Телефон</label>
+                <input id="phone" name="phone" type="tel" value="{{ user.phone or '' }}">
+
+                <!-- === БЛОК УПРАВЛЕНИЯ РОЛЯМИ === -->
+                <div class="role-editor">
+                  <label>Мои роли (можно выбрать несколько)</label>
+                  <div class="role-options-stack">
+                    <div class="role-option">
+                      <input type="checkbox" id="role-client" name="roles" value="client" {% if 'client' in user.role_names %}checked{% endif %}>
+                      <label for="role-client">Я - Клиент</label>
+                    </div>
+                    <div class="role-option">
+                      <input type="checkbox" id="role-master" name="roles" value="master" {% if 'master' in user.role_names %}checked{% endif %}>
+                      <label for="role-master">Я - Мастер</label>
+                    </div>
+                    <div class="role-option">
+                      <input type="checkbox" id="role-landlord" name="roles" value="landlord" {% if 'landlord' in user.role_names %}checked{% endif %}>
+                      <label for="role-landlord">Я - Арендодатель</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Кнопки унифицированы с общим стилем сайта -->
+                <div class="profile-actions">
+                    <button type="submit" class="button_1">Сохранить изменения</button>
+                    <a href="{{ url_for('profile') }}" class="button_1 button--outline">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+{% include '_footer.html' %}
+
+</body>
+</html>
